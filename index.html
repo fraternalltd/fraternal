@@ -824,9 +824,9 @@ function eqSubmit(e){
     body:new FormData(form)
   }).then(function(r){return r.json();}).then(function(data){
     if(data.success){
-      if(typeof fbq==='function')fbq('track','Lead');
-      showToast("Thanks — we'll be in touch shortly!");
       form.reset();
+      window.location.href='./thank-you.html?sent=1';
+      return;
     } else {
       showToast('Something went wrong. Please call or email us directly.');
     }

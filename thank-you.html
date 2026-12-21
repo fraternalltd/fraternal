@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Thank you — Fraternal Cabins</title>
+<script>
+// Count an enquiry only when someone arrives from the form (?sent=1).
+// The flag is then removed, so a refresh or a direct visit is not counted.
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  history.replaceState(null, '', location.pathname);
+  // Google Analytics
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2CDMLX6QBH');
+  gtag('event', 'qualify_lead');
+  var g = document.createElement('script');
+  g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-2CDMLX6QBH';
+  document.head.appendChild(g);
+  // Meta Pixel
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '998082749880722');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#F4EDDE;color:#1E1C1A;font-family:'Outfit','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6}
+main{width:100%;max-width:520px;background:#fff;border:1px solid #D9D2C4;border-radius:12px;padding:36px 28px}
+h1{font-size:1.9rem;line-height:1.2;margin-bottom:12px}
+p{margin-bottom:22px}
+.b{display:block;text-align:center;padding:15px;border-radius:6px;font-weight:600;text-decoration:none;background:#8A4A2C;color:#fff;margin-bottom:16px}
+.l{display:block;text-align:center;color:#8A4A2C;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Thanks, we've got your enquiry</h1>
+<p>We'll be in touch within 24 hours. If you'd rather talk now, give us a call.</p>
+<a class="b" href="tel:0273580914">Call 027 358 0914</a>
+<a class="l" href="./">Back to the website</a>
+</main>
+</body>
+</html>
