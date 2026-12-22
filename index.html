@@ -654,6 +654,15 @@
       #hero>.wrap{padding-left:calc(max(0px,(100vw - var(--imgh) * 1.5432) / 2) + 3%);position:relative;z-index:2}
       #hero .hero-content{zoom:var(--hs,1)}
     }
+    /* ===== Enquiry form: make Send clearly different from "Change or add extras" ===== */
+    .eq-submit{background:var(--ink);color:var(--bone);font-size:1.1rem;padding:18px;margin-top:10px;border:2px solid var(--ink);box-shadow:0 10px 24px rgba(30,28,26,.28);letter-spacing:.01em}
+    .eq-submit:hover{background:#000;border-color:#000}
+    .eq-submit::after{content:'  \2192'}
+    .eq-edit-sel{background:transparent;color:var(--cedar);border:2px dashed var(--cedar);box-shadow:none;animation:none;padding:10px 16px;font-size:.88rem;font-weight:600}
+    .eq-edit-sel:hover{background:rgba(181,98,59,.1);transform:none}
+    .eq-edit-arrow{font-size:1rem}
+    .eq-edit-sel{background:#fff;color:var(--cedar-dark);border:1.5px solid var(--mist);border-radius:10px;box-shadow:0 2px 6px rgba(30,28,26,.08);padding:11px 16px;font-size:.9rem;font-weight:600}
+    .eq-edit-sel:hover{background:var(--stone-light);border-color:var(--cedar-light);transform:none}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Fraternal","description":"Rent-to-own cabins built by hand in Hawke's Bay. From $130/week, no council consent, yours at the end.","url":"https://www.fraternal.co.nz","telephone":"+64273580914","email":"fraternalltd@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hastings","addressRegion":"Hawke's Bay","addressCountry":"NZ"},"geo":{"@type":"GeoCoordinates","latitude":-39.6386,"longitude":176.8349},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},"priceRange":"$130/week","currenciesAccepted":"NZD","paymentAccepted":"Finance via MTF Napier","areaServed":["Napier","Hastings","Central Hawke's Bay","Wairoa"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Rent-to-own Cabins","itemListElement":[{"@type":"Offer","name":"The Standard Cabin","price":"20000","priceCurrency":"NZD","description":"8.64m² cedar weatherboard sleepout, consent-exempt, EWOF certified"}]}}</script>
 <script>
