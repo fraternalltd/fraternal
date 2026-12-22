@@ -645,6 +645,15 @@
       .creds .cred{padding:10px 10px;font-size:.78rem;line-height:1.25;min-width:0}
       .creds .cred:last-child:nth-child(odd){grid-column:1/-1}
     }
+    /* ===== Desktop hero: whole banner always fits the screen, any size ===== */
+    @media(min-width:921px){
+      #hero{--imgh:max(360px,min(calc(100svh - var(--nav-h)),calc(100vw / 1.5432)));min-height:0;aspect-ratio:auto;height:calc(var(--imgh) + var(--nav-h));padding-top:calc(var(--nav-h) + var(--imgh) * .17);padding-bottom:0;align-items:flex-start;background:var(--ink)}
+      #hero::before{content:'';position:absolute;inset:0;background:url('./hero-bg.jpg') center/cover no-repeat;filter:blur(26px) brightness(.5);transform:scale(1.15);z-index:0;pointer-events:none}
+      #hero .hero-bg,#hero .hero-grad{inset:auto;top:var(--nav-h);left:50%;width:calc(var(--imgh) * 1.5432);height:var(--imgh);transform:translateX(-50%);z-index:1}
+      #hero .hero-bg{background-size:100% 100%;background-position:center}
+      #hero>.wrap{padding-left:calc(max(0px,(100vw - var(--imgh) * 1.5432) / 2) + 3%);position:relative;z-index:2}
+      #hero .hero-content{zoom:var(--hs,1)}
+    }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Fraternal","description":"Rent-to-own cabins built by hand in Hawke's Bay. From $130/week, no council consent, yours at the end.","url":"https://www.fraternal.co.nz","telephone":"+64273580914","email":"fraternalltd@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hastings","addressRegion":"Hawke's Bay","addressCountry":"NZ"},"geo":{"@type":"GeoCoordinates","latitude":-39.6386,"longitude":176.8349},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},"priceRange":"$130/week","currenciesAccepted":"NZD","paymentAccepted":"Finance via MTF Napier","areaServed":["Napier","Hastings","Central Hawke's Bay","Wairoa"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Rent-to-own Cabins","itemListElement":[{"@type":"Offer","name":"The Standard Cabin","price":"20000","priceCurrency":"NZD","description":"8.64m² cedar weatherboard sleepout, consent-exempt, EWOF certified"}]}}</script>
 <script>
@@ -1513,6 +1522,18 @@ if(window.location.hash==='#privacy'){window.addEventListener('load',function(){
   function spy(){var y=window.scrollY+window.innerHeight*0.35,cur='';ids.forEach(function(p){var el=document.getElementById(p[0]);if(el&&el.getBoundingClientRect().top+window.scrollY<=y)cur=p[1];});links.forEach(function(a){a.classList.toggle('on',a.dataset.k===cur&&!a.classList.contains('cta'));});}
   window.addEventListener('scroll',spy,{passive:true});spy();
   links.forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();var off=a.dataset.k==='extras'?80:0;window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off-(a.dataset.k==='extras'?0:0),behavior:'smooth'});}});});
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function fitHero(){
+    if(window.innerWidth<=920){root.style.removeProperty('--hs');return;}
+    var imgh=Math.max(360,Math.min(window.innerHeight-68,window.innerWidth/1.5432));
+    var hs=Math.max(.55,Math.min(1,.44*imgh/400));
+    root.style.setProperty('--hs',hs.toFixed(3));
+  }
+  fitHero();window.addEventListener('resize',fitHero);
 })();
 </script>
 </body>
