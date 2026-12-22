@@ -106,6 +106,12 @@
     #hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden;background:var(--charcoal)}
     .hero-bg{position:absolute;inset:0;background-image:url('./hero-bg.jpg');background-size:cover;background-position:center top;opacity:.72;transform:scale(1);pointer-events:none}
     .hero-grad{position:absolute;inset:0;background:linear-gradient(135deg,rgba(45,43,41,.92) 0%,rgba(45,43,41,.55) 55%,rgba(45,43,41,.88) 100%);pointer-events:none}
+    /* Desktop: show the WHOLE banner image (no crop / zoom). Hero takes the image's own shape. */
+    @media(min-width:921px){
+      #hero{min-height:0;aspect-ratio:2000/1296;align-items:flex-start;padding-top:calc(var(--nav-h) + 130px);padding-bottom:0}
+      .hero-bg{opacity:1;background-size:100% 100%;background-position:center}
+      .hero-grad{background:linear-gradient(90deg,rgba(30,28,26,.55) 0%,rgba(30,28,26,.18) 55%,rgba(30,28,26,0) 100%)}
+    }
     .hero-content{position:relative;z-index:2;max-width:700px}
     .hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--cedar);color:var(--bone);padding:8px 16px;border-radius:100px;font-size:.77rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;font-family:'Outfit','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}
     .hero-pill-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;opacity:.9;animation:blink 2s infinite}
@@ -191,6 +197,103 @@
     .own-callout{background:var(--ink);color:var(--bone);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:24px;font-weight:600;font-size:.95rem;line-height:1.55;font-family:'Outfit','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}
     .own-callout span{display:block;font-size:.8rem;font-weight:400;color:rgba(244,237,222,.7);margin-top:4px;font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}
     .own-callout em{color:var(--cedar);font-style:normal;font-weight:700}
+    /* ===== Reviews ===== */
+    .rev-intro{color:var(--slate);font-size:1rem;margin-top:6px}
+    .rev-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+    .rev-card{background:#fff;border:1px solid var(--mist);border-radius:18px;padding:30px;box-shadow:0 10px 40px rgba(30,28,26,.08);position:relative}
+    .rev-card::before{content:'\201C';position:absolute;top:6px;right:24px;font:700 6rem/1 'Outfit',serif;color:var(--cedar);opacity:.14}
+    .rev-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
+    .rev-stars{display:flex;gap:2px;color:#E8A317}
+    .rev-score{font-size:.84rem;color:var(--slate)}
+    .rev-score b{color:var(--ink)}
+    .rev-head{font-family:'Outfit','Segoe UI',sans-serif;font-size:1.35rem;line-height:1.35;font-weight:600;color:var(--ink);margin-bottom:16px}
+    .rev-body p{font-size:.95rem;line-height:1.7;color:#4a4843;margin-bottom:12px}
+    .rev-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+    .rev-tags span{font-size:.74rem;font-weight:600;padding:5px 11px;border-radius:100px;background:var(--stone-light);color:var(--cedar-dark);border:1px solid var(--mist)}
+    .rev-by{display:flex;align-items:center;gap:12px;border-top:1px solid var(--mist);padding-top:16px}
+    .rev-av{width:44px;height:44px;border-radius:50%;background:var(--cedar);color:#fff;display:grid;place-items:center;font:700 1.1rem 'Outfit',sans-serif}
+    .rev-name{font-weight:700;color:var(--ink)}
+    .rev-meta{font-size:.78rem;color:var(--slate)}
+    .rev-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--nav-h) + 20px)}
+    .rev-pt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--mist);border-radius:14px;padding:14px 16px}
+    .rev-pt-ic{width:38px;height:38px;border-radius:10px;background:var(--stone-light);color:var(--cedar);display:grid;place-items:center;flex-shrink:0}
+    .rev-pt b{display:block;font-family:'Outfit','Segoe UI',sans-serif;font-size:.95rem;color:var(--ink)}
+    .rev-pt span:not(.rev-pt-ic){display:block;font-size:.8rem;color:var(--slate);line-height:1.45;margin-top:2px}
+    @media(max-width:920px){.rev-grid{grid-template-columns:1fr}.rev-side{position:static}.rev-card{padding:22px}}
+    /* ===== Build Your Cabin cart ===== */
+    .cart{position:relative;background:#fff;border:2px solid var(--cedar);border-radius:18px;padding:24px 22px 22px;margin:0 0 26px;box-shadow:0 0 0 6px rgba(181,98,59,.12),0 18px 48px rgba(30,28,26,.18);overflow:hidden}
+    .cart::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--cedar-dark),var(--cedar),var(--cedar-light))}
+    .cart-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .cart-title{display:flex;align-items:center;gap:12px}
+    .cart-ico{width:42px;height:42px;border-radius:12px;background:var(--cedar);color:#fff;display:grid;place-items:center;flex-shrink:0}
+    .cart-h{font-family:'Outfit','Segoe UI',sans-serif;font-weight:700;font-size:1.2rem;color:var(--ink);line-height:1.1}
+    .cart-s{font-size:.76rem;color:var(--slate);margin-top:3px}
+    .cart-count{font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:100px;background:var(--stone-light);color:var(--slate);white-space:nowrap;transition:all .25s}
+    .cart-count.has{background:var(--cedar);color:#fff}
+    .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .preset{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px;border:2px solid rgba(181,98,59,.45);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);transition:all .18s}
+    .preset:hover{border-color:var(--cedar);transform:translateY(-2px)}
+    .preset b{font-family:'Outfit','Segoe UI',sans-serif;font-size:.88rem}
+    .preset span{font-size:.7rem;color:var(--slate);line-height:1.3}
+    .preset em{font-style:normal;font-family:'Outfit','Segoe UI',sans-serif;font-weight:700;font-size:.9rem;color:var(--cedar);margin-top:4px}
+    .preset.on{background:var(--cedar);border-color:var(--cedar);color:#fff}
+    .preset.on span{color:rgba(255,255,255,.85)}.preset.on em{color:#fff}
+    .cart-incl{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--slate);background:var(--stone-light);border-radius:10px;padding:10px 12px;margin:2px 0 14px;line-height:1.45}
+    .cart-incl svg{color:var(--cedar);flex-shrink:0;margin-top:1px}
+    @media(max-width:480px){.presets{grid-template-columns:1fr}}
+    .ex-note-sm{font-size:.72rem;color:var(--slate);margin:-2px 0 8px 2px}
+    .ex-group{margin-bottom:16px}
+    .ex-group-t{font-family:'Outfit','Segoe UI',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);margin:0 0 8px 2px}
+    .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ex-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border:2px solid rgba(181,98,59,.45);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(30,28,26,.10);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+    .ex-tile:hover{transform:translateY(-2px);border-color:var(--cedar);box-shadow:0 10px 24px rgba(30,28,26,.16)}
+    .ex-tile:focus-visible{outline:2px solid var(--cedar);outline-offset:2px}
+    .ex-tile.on{border-color:var(--cedar);background:#FBF3E6;box-shadow:0 0 0 4px rgba(181,98,59,.18),0 10px 24px rgba(30,28,26,.14)}
+    .ex-tile.off{opacity:.4;pointer-events:none;filter:grayscale(.6);box-shadow:none}
+    .ex-tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(135deg,#FBF3E6,#F4E4D0);border-color:var(--cedar)}
+    .ex-tile.wide.on{background:linear-gradient(135deg,#fff,#FBF3E6)}
+    .ex-ic{width:38px;height:38px;border-radius:10px;background:var(--stone-light);color:var(--cedar);display:grid;place-items:center;flex-shrink:0;transition:all .18s}
+    .ex-tile.on .ex-ic{background:var(--cedar);color:#fff}
+    .ex-body{flex:1;min-width:0}
+    .ex-nm{font-family:'Outfit','Segoe UI',sans-serif;font-weight:600;font-size:.92rem;line-height:1.25}
+    .ex-ds{font-size:.73rem;color:var(--slate);line-height:1.4;margin-top:2px}
+    .ex-pr{font-family:'Outfit','Segoe UI',sans-serif;font-weight:700;font-size:.95rem;color:var(--cedar)}
+    .ex-tick{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--cedar);background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 20px var(--stone-light);display:grid;place-items:center;color:transparent;transition:all .18s}
+    .ex-tile.on .ex-tick{background:var(--cedar);border-color:var(--cedar);color:#fff;box-shadow:none}
+    .ex-tile.wide .ex-tick{position:static;flex-shrink:0}
+    .ex-badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:3px 8px;border-radius:100px;margin-bottom:4px}
+    .ex-tile .ex-top{display:flex;align-items:center;gap:10px;padding-right:26px}
+    .cart-summary{background:var(--ink);color:var(--bone);border-radius:14px;padding:18px 18px 16px;margin-top:6px}
+    .cs-row,.cs-line{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:rgba(244,237,222,.75);padding:3px 0}
+    .cs-line{animation:csIn .25s ease-out}
+    @keyframes csIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    .cs-line span:last-child,.cs-base span:last-child{color:var(--bone);font-weight:600}
+    .cs-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(244,237,222,.18);margin-top:10px;padding-top:12px;font-family:'Outfit','Segoe UI',sans-serif;font-weight:600;color:var(--bone)}
+    .cs-total span:last-child{font-size:1.9rem;font-weight:700;letter-spacing:-.5px}
+    .cs-from{font-size:.72rem;color:rgba(244,237,222,.65);margin-top:8px;line-height:1.45}
+    .cs-fin{margin-top:14px;background:rgba(181,98,59,.22);border:1px solid rgba(212,135,94,.45);border-radius:12px;padding:12px 14px}
+    .cs-fin-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+    .cs-fin-k{font-size:.8rem;color:rgba(244,237,222,.8)}
+    .cs-fin-v{font-family:'Outfit','Segoe UI',sans-serif;font-size:.9rem;color:var(--bone)}
+    .cs-fin-v b{font-size:1.6rem;color:var(--cedar-light)}
+    .cs-fin-n{font-size:.7rem;color:rgba(244,237,222,.6);margin-top:4px;line-height:1.5}
+    .cs-fin-n a{color:var(--cedar-light);font-weight:600;white-space:nowrap;margin-left:4px}
+    .cs-clear{display:block;margin:12px auto 0;background:none;border:0;color:rgba(244,237,222,.6);font-size:.74rem;text-decoration:underline;cursor:pointer}
+    .cs-clear:hover{color:var(--bone)}
+    @media(max-width:480px){.ex-grid{grid-template-columns:1fr}.cs-total span:last-child{font-size:1.6rem}}
+    .cart-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+    .cart-actions .btn{width:100%;justify-content:center;text-align:center}
+    .cart-copy{background:none;border:0;color:var(--slate);font-size:.78rem;text-decoration:underline;cursor:pointer;padding:4px}
+    .cart-copy:hover{color:var(--cedar)}
+    .ex-note{background:var(--stone-light);border-radius:var(--r);padding:9px 12px;margin-bottom:16px;font-size:.8rem;color:var(--slate)}
+    .two-ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+    .tw-card{background:var(--cedar);color:var(--bone);border-radius:var(--r-lg);padding:18px 20px;font-family:'Outfit','Segoe UI',-apple-system,sans-serif}
+    .tw-card.tw-alt{background:var(--ink)}
+    .tw-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+    .tw-price{font-size:1.7rem;font-weight:700;line-height:1.15;margin:4px 0 6px}
+    .tw-price small{font-size:.9rem;font-weight:600}
+    .tw-sub{font-size:.76rem;line-height:1.4;opacity:.8;font-family:'Inter','Segoe UI',sans-serif}
+    @media(max-width:480px){.two-ways{grid-template-columns:1fr}}
     .mtf-badge{display:flex;align-items:center;gap:11px;background:var(--stone);border:1px solid var(--mist);border-radius:8px;padding:13px 16px;font-size:.82rem;color:var(--slate);margin-top:24px}
     .mtf-ico{width:34px;height:34px;flex-shrink:0;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--bone);font-weight:700;font-size:.8rem;font-family:'Outfit','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}
     .calc-card{background:var(--white);border-radius:var(--r-lg);padding:36px;box-shadow:var(--shadow-lg);border:3px solid var(--cedar)}
@@ -408,6 +511,14 @@
   .eq-field textarea{resize:vertical;min-height:76px}
   .eq-hint{font-size:.78rem;color:var(--slate);margin-top:-1px}
   .eq-consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--slate);line-height:1.45}
+  .eq-sel{background:var(--stone-light);border:1.5px solid var(--cedar-light);border-radius:10px;padding:12px 14px}
+  .eq-edit-sel{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:-6px;padding:14px 18px;border:2px solid var(--cedar);border-radius:12px;background:var(--cedar);color:#fff;font:600 .95rem 'Outfit','Segoe UI',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(181,98,59,.35);animation:eqPulse 2.4s ease-in-out infinite;transition:transform .18s,background .18s}
+  .eq-edit-sel:hover{background:var(--cedar-dark);transform:translateY(-2px)}
+  .eq-edit-arrow{font-size:1.1rem;line-height:1}
+  @keyframes eqPulse{0%,100%{box-shadow:0 8px 20px rgba(181,98,59,.35),0 0 0 0 rgba(181,98,59,.5)}50%{box-shadow:0 8px 20px rgba(181,98,59,.35),0 0 0 9px rgba(181,98,59,0)}}
+  @keyframes cartFlash{0%{box-shadow:0 0 0 6px rgba(181,98,59,.12),0 18px 48px rgba(30,28,26,.18)}30%{box-shadow:0 0 0 14px rgba(181,98,59,.45),0 18px 48px rgba(30,28,26,.28)}100%{box-shadow:0 0 0 6px rgba(181,98,59,.12),0 18px 48px rgba(30,28,26,.18)}}
+  .cart.flash{animation:cartFlash 1.4s ease-out 2}
+  .eq-sel small{display:block;font-size:.74rem;color:var(--slate);margin-top:3px}
   .eq-consent input{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--cedar)}
   .eq-submit{background:var(--cedar);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;border:none;border-radius:10px;padding:15px;cursor:pointer;transition:background .15s;width:100%}
   .eq-submit:hover{background:var(--cedar-dark)}
@@ -418,6 +529,122 @@
   .eq-hint-suggest a{color:var(--cedar);text-decoration:underline;font-weight:600;cursor:pointer}
   .eq-hint-warn{color:#b45309}
   .eq-hint-ok{color:#4F7A56}
+    /* ===== Hero: highlighted left card (desktop) + banner fitted properly (mobile) ===== */
+    @media(min-width:921px){
+      #hero>.wrap{max-width:none;margin:0;width:100%;padding:0 clamp(24px,4vw,72px)}
+      .hero-content{max-width:560px;background:rgba(20,18,16,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-left:6px solid var(--cedar);border-radius:16px;padding:28px 34px 32px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+      .hero-location{font-size:3.4rem}
+      .hero-own{color:#fff}
+    }
+    @media(max-width:920px){
+      #hero{display:block;min-height:0;padding:var(--nav-h) 0 0;background:var(--charcoal)}
+      .hero-bg{position:relative;inset:auto;top:auto;width:100%;height:auto;aspect-ratio:2000/1296;opacity:1;background-size:100% 100%;background-position:center}
+      .hero-grad{display:none}
+      #hero>.wrap{display:block;padding:0 16px;margin-top:18px;position:relative;z-index:3}
+      .hero-content{display:block;text-align:left;background:rgba(20,18,16,.94);border-left:5px solid var(--cedar);border-radius:14px;padding:20px 20px 22px;margin-bottom:28px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+      .hero-pill{align-self:flex-start}
+      .hero-location{font-size:2rem}
+      .hero-own{text-align:left;color:#fff;margin-bottom:18px}
+      .hero-btns{justify-content:flex-start;margin:0}
+      .hero-btns .btn{width:100%}
+    }
+    /* ===== Mobile: bottom bar, compact cart, collapsible sections ===== */
+    #mbar{display:none}
+    .ex-group-t{background:none;border:0;padding:0;width:100%;text-align:left;cursor:default;display:flex;align-items:center;gap:8px;font:inherit;font-family:'Outfit','Segoe UI',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);margin:0 0 8px 2px}
+    .ex-cnt{font-size:.66rem;letter-spacing:.02em;text-transform:none;background:var(--cedar);color:#fff;padding:2px 8px;border-radius:100px}
+    .ex-gchev{display:none;margin-left:auto;transition:transform .2s}
+    .m-acc-h{display:none}
+    @media(max-width:920px){
+      body{padding-bottom:68px}
+      #float-cta{display:none!important}
+      #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;background:rgba(20,18,16,.97);border-top:1px solid rgba(255,255,255,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;align-items:stretch;gap:4px}
+      #mbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 .66rem 'Outfit','Segoe UI',sans-serif;color:rgba(244,237,222,.7);text-decoration:none;padding:6px 4px;border-radius:10px;letter-spacing:.02em}
+      #mbar a.on{color:var(--cedar-light)}
+      #mbar a.cta{background:var(--cedar);color:#fff;flex:1.25}
+      .ex-group-t{cursor:pointer}
+      .ex-gchev{display:block}
+      .ex-group.collapsed .ex-gchev{transform:rotate(-90deg)}
+      .ex-group.collapsed .ex-grid,.ex-group.collapsed .ex-note-sm{display:none}
+      .ex-group{margin-bottom:10px;border-bottom:1px solid var(--stone-light);padding-bottom:8px}
+      .presets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -4px;padding:2px 4px 8px;-webkit-overflow-scrolling:touch}
+      .preset{flex:0 0 140px;scroll-snap-align:start}
+      .ex-grid{grid-template-columns:1fr 1fr!important;gap:8px}
+      .ex-tile{padding:10px}
+      .ex-tile .ex-ds{display:none}
+      .ex-tile .ex-top{padding-right:22px;gap:8px}
+      .ex-tile .ex-ic{width:30px;height:30px}
+      .ex-tile .ex-nm{font-size:.82rem}
+      .ex-tile.wide{grid-column:1/-1}
+      .ex-tile.wide .ex-ds{display:block}
+      .cart{padding:18px 14px}
+      .m-acc{padding:0}
+      .m-acc>.wrap{padding-top:0;padding-bottom:0}
+      .m-acc-h{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:20px 24px;margin:0 -24px;width:calc(100% + 48px);font:600 1.15rem 'Outfit','Segoe UI',sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+      .m-acc.dark .m-acc-h{color:var(--bone)}
+      .m-acc-h svg{transition:transform .2s;flex-shrink:0}
+      .m-acc.m-open .m-acc-h svg{transform:rotate(180deg)}
+      .m-acc:not(.m-open)>.wrap>*:not(.m-acc-h){display:none!important}
+      .m-acc.m-open>.wrap>*:not(.m-acc-h){margin-top:4px}
+      .m-acc.m-open{padding-bottom:40px}
+    }
+    /* ===== Mobile: no horizontal scrolling ===== */
+    @media(max-width:920px){
+      html,body{max-width:100%;overflow-x:hidden}
+      img,svg,video,canvas,iframe{max-width:100%}
+      .wrap,.cart,.calc-card,.cart-summary,.fin-grid>*,.cabin-grid>*{max-width:100%;min-width:0}
+      .ex-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .ex-tile{min-width:0}
+      .ex-nm,.ex-ds,.ex-pr{overflow-wrap:anywhere}
+      .presets{display:grid!important;grid-template-columns:1fr;gap:8px;overflow:visible;margin:0;padding:0 0 6px}
+      .preset{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:10px 12px}
+      .preset b{grid-column:1;grid-row:1}
+      .preset span{grid-column:1;grid-row:2}
+      .preset em{grid-column:2;grid-row:1/3;margin:0;font-size:1rem}
+      .cs-fin-l{flex-wrap:wrap}
+      table{display:block;max-width:100%;overflow-x:auto}
+    }
+    .rev-more{display:none}
+    @media(max-width:920px){
+      .rev-more{display:block;margin:2px 0 14px;background:none;border:0;padding:6px 0;font:600 .9rem 'Outfit','Segoe UI',sans-serif;color:var(--cedar);cursor:pointer;text-decoration:underline}
+      .rev-grid:not(.open) .rev-body p:nth-child(n+2){display:none}
+      .rev-grid:not(.open) .rev-tags{display:none}
+      .rev-grid:not(.open) .rev-side .rev-pt{display:none}
+      .rev-grid:not(.open) .rev-head{font-size:1.15rem;margin-bottom:10px}
+      .rev-grid:not(.open) .rev-card{padding-bottom:12px}
+    }
+    /* ===== Collapsible extras groups on every screen size ===== */
+    .ex-group-t{cursor:pointer}
+    .ex-gchev{display:block}
+    .ex-group.collapsed .ex-gchev{transform:rotate(-90deg)}
+    .ex-group.collapsed .ex-grid,.ex-group.collapsed .ex-note-sm{display:none}
+    .ex-group{margin-bottom:10px;border-bottom:1px solid var(--stone-light);padding-bottom:8px}
+    .ex-group-t:hover{color:var(--cedar)}
+    @media(max-width:920px){
+      .two-ways{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+      .tw-card{padding:12px 12px 14px}
+      .tw-label{font-size:.64rem}
+      .tw-price{font-size:1.15rem;line-height:1.2;margin:4px 0 6px;overflow-wrap:anywhere}
+      .tw-price small{font-size:.7rem}
+      .tw-sub{font-size:.68rem;line-height:1.35}
+    }
+    @media(max-width:920px){
+      .about-text:not(.open) > p:nth-of-type(2){display:none}
+      .about-text .about-more{margin:-6px 0 18px}
+    }
+    @media(max-width:920px){
+      section.m-acc,section.tight.m-acc{padding:0}
+      section.m-acc.m-open,section.tight.m-acc.m-open{padding-bottom:32px}
+      .m-acc-h{padding:14px 24px;font-size:1.05rem}
+    }
+    @media(max-width:920px){
+      #amenities.m-acc,#how.m-acc,#about-problem.m-acc,#gallery.m-acc{padding-top:0;padding-bottom:0}
+      #amenities.m-acc.m-open,#how.m-acc.m-open,#about-problem.m-acc.m-open,#gallery.m-acc.m-open{padding-bottom:32px}
+    }
+    @media(max-width:920px){
+      .creds{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+      .creds .cred{padding:10px 10px;font-size:.78rem;line-height:1.25;min-width:0}
+      .creds .cred:last-child:nth-child(odd){grid-column:1/-1}
+    }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Fraternal","description":"Rent-to-own cabins built by hand in Hawke's Bay. From $130/week, no council consent, yours at the end.","url":"https://www.fraternal.co.nz","telephone":"+64273580914","email":"fraternalltd@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hastings","addressRegion":"Hawke's Bay","addressCountry":"NZ"},"geo":{"@type":"GeoCoordinates","latitude":-39.6386,"longitude":176.8349},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},"priceRange":"$130/week","currenciesAccepted":"NZD","paymentAccepted":"Finance via MTF Napier","areaServed":["Napier","Hastings","Central Hawke's Bay","Wairoa"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Rent-to-own Cabins","itemListElement":[{"@type":"Offer","name":"The Standard Cabin","price":"20000","priceCurrency":"NZD","description":"8.64m² cedar weatherboard sleepout, consent-exempt, EWOF certified"}]}}</script>
 <script>
@@ -463,6 +690,12 @@
   <a href="#cabins" onclick="toggleDrawer()">Our Cabins</a><a href="#finance" onclick="toggleDrawer()">Finance</a><a href="#about-problem" onclick="toggleDrawer()">Our Purpose</a><a href="#faq" onclick="toggleDrawer()">FAQs</a><a href="#contact" onclick="toggleDrawer()">Get in Touch</a>
   <a href="https://apply.mtf.co.nz/?originatorid=2173" target="_blank" rel="noopener noreferrer" class="btn btn-cedar" style="margin-top:6px;">Get Finance &rarr;</a>
 </div>
+<nav id="mbar" aria-label="Quick navigation">
+  <a href="#cabins" data-k="cabins"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>Cabins</a>
+  <a href="#cabinCart" data-k="extras"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Extras</a>
+  <a href="#finance" data-k="finance"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5C9.5 8.7 10.6 8 12 8s2.5.7 2.5 1.5S13.4 11 12 11s-2.5.7-2.5 1.5S10.6 14 12 14s2.5-.7 2.5-1.5"/></svg>Finance</a>
+  <a href="#contact" data-k="contact" class="cta"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enquire</a>
+</nav>
 <div id="float-cta"><a href="https://apply.mtf.co.nz/?originatorid=2173" target="_blank" rel="noopener noreferrer" class="btn btn-cedar" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:15px 24px;"><span>Get Finance &rarr;</span><img loading="lazy" src="./mtf-logo.png" alt="MTF" style="height:24px;width:auto;"></a></div>
 <section id="hero">
   <div class="hero-bg" id="heroBgDiv"></div><div class="hero-grad"></div>
@@ -493,10 +726,29 @@
     <div class="fu">
       <div class="stock-pill">3 Available &mdash; Ready to Deliver</div>
       <h2>The Standard</h2>
-      <div class="price-row"><span class="price-main"><small style="font-size:1rem;font-weight:600;vertical-align:middle">Up to </small>$130<small style="font-size:1.15rem;font-weight:700">/wk</small></span></div>
       <div class="specs"><div class="spec"><span class="spec-l">Floor Area</span><span class="spec-v">8.64 m&sup2; (3.6m &times; 2.4m)</span></div><div class="spec"><span class="spec-l">Delivery</span><span class="spec-v">One Day</span></div><div class="spec"><span class="spec-l">Cladding</span><span class="spec-v">Cedar + Colorsteel</span></div><div class="spec"><span class="spec-l">Council Consent</span><span class="spec-v">Not Required</span></div></div>
-      <ul class="feat-list"><li>Hand-built cedar weatherboard with Colorsteel cladding &amp; mono-pitch roof</li><li>Full insulation &mdash; R2.4 walls, R3.6 ceiling (Healthy Homes compliant)</li><li>Double-glazed aluminium joinery &mdash; window + sliding door</li><li>Warm stained ply interior with laminate flooring</li><li>LED lighting, switchboard &amp; plug-in main power lead</li><li>EWOF certified before delivery &middot; 12-month structural warranty</li></ul>
-      <div class="cabin-ctas"><a href="#contact" class="btn btn-black">Book a Viewing</a><a href="https://apply.mtf.co.nz/?originatorid=2173" target="_blank" rel="noopener noreferrer" class="btn btn-cedar">Get Finance</a></div>
+      <ul class="feat-list"><li>Hand-built cedar weatherboard with Colorsteel cladding &amp; mono-pitch roof</li><li>Full insulation &mdash; R2.4 walls, R3.6 ceiling (Healthy Homes compliant)</li><li>Double-glazed aluminium joinery &mdash; window + sliding door</li><li>Warm stained ply interior with laminate flooring</li><li>Timber entry deck included &mdash; at no extra cost</li><li>LED lighting, switchboard &amp; plug-in main power lead</li><li>EWOF certified before delivery &middot; 12-month structural warranty</li></ul>
+      <div class="cart" id="cabinCart">
+        <div class="cart-top">
+          <div class="cart-title"><span class="cart-ico"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></span><div><div class="cart-h">Build Your Cabin</div><div class="cart-s">Tap to add extras &middot; indicative prices incl. GST</div></div></div>
+          <span class="cart-count" id="cartCount">0 extras</span>
+        </div>
+        <div id="extrasList"></div>
+        <div class="cart-incl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Included with every cabin:</b> a timber entry deck, plus handover documentation &amp; warranty information. Final price confirmed after a quick site check &mdash; no surprises.</span></div>
+        <div class="cart-summary">
+          <div class="cs-row cs-base"><span>The Standard</span><span id="exBase">$20,000</span></div>
+          <div id="exLines"></div>
+          <div class="cs-total"><span>Total incl. GST</span><span id="exTotal">$20,000</span></div>
+          <div id="exFromNote" class="cs-from" style="display:none">Includes &ldquo;from&rdquo; pricing &mdash; final cost confirmed after a site check (distance to your switchboard).</div>
+          <div class="cs-fin"><div class="cs-fin-l"><span class="cs-fin-k">Or finance from</span><span class="cs-fin-v"><b id="exWeekly">$118</b>/wk</span></div><div class="cs-fin-n">Est. 5% deposit &middot; 4 years &middot; MTF Napier <a href="#finance">Adjust &darr;</a></div></div>
+          <button type="button" class="cs-clear" id="cartClear" onclick="clearExtras()" style="display:none">Clear all extras</button>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="btn btn-cedar" onclick="cartBook()">Book a Viewing with this selection</button>
+          <button type="button" class="btn btn-black" onclick="cartFinance()">Apply for Finance with this total</button>
+          <button type="button" class="cart-copy" id="cartCopy" onclick="cartCopy()">Copy my quote</button>
+        </div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -517,6 +769,36 @@
     <div class="amen-cell"><div class="amen-ico"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><div><span class="amen-title">Laminate Flooring</span><span class="amen-sub">Durable, easy to clean</span></div></div>
   </div>
 </div></section>
+<section id="reviews" class="tight" aria-label="Customer reviews"><div class="wrap">
+  <div class="cabin-section-hd fu"><div class="cabin-section-title">What Our Customers Say</div><p class="rev-intro">Real feedback from real Hawke&rsquo;s Bay customers</p></div>
+  <!-- To add another review, copy one .rev-card block below -->
+  <div class="rev-grid fu">
+    <article class="rev-card">
+      <div class="rev-top">
+        <div class="rev-stars" aria-label="5 out of 5 stars"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7L12 2z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7L12 2z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7L12 2z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7L12 2z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7L12 2z"/></svg></div>
+        <div class="rev-score"><b>5/5</b> overall &middot; <b>9/10</b> would recommend</div>
+      </div>
+      <h3 class="rev-head">&ldquo;The cabin looks fantastic, and we&rsquo;re really pleased with both the quality and the overall experience.&rdquo;</h3>
+      <div class="rev-body">
+        <p>We recently purchased a cabin from Fraternal Cabins for our daughter and are extremely happy with the finished result.</p>
+        <p>From the initial discussions through to delivery and installation, Tihema and the team were friendly, helpful and easy to deal with. They worked with us to put together a package that suited our needs and budget, including upgraded insulation, concrete pile foundations and a deck.</p>
+        <p>A special mention to Martin, who carried out the on-site work. His workmanship was excellent, and he clearly takes pride in what he does. He was friendly, approachable and went the extra mile to make sure everything was finished properly.</p>
+        <p>There were a couple of minor things we wanted adjusted along the way, and these were sorted without fuss. The team also followed through with detailed handover documentation and warranty information.</p>
+        <p>We&rsquo;d have no hesitation recommending Fraternal Cabins to anyone considering a sleepout or portable cabin.</p>
+      </div>
+      <button type="button" class="rev-more" onclick="toggleRev(this)" aria-expanded="false">See more</button>
+      <div class="rev-tags"><span>Bought outright</span><span>Extra bedroom</span><span>Upgraded insulation</span><span>Pile foundations</span><span>Deck</span></div>
+      <div class="rev-by"><span class="rev-av">P</span><div><div class="rev-name">Peter &amp; TK, Napier</div><div class="rev-meta">Verified customer</div></div></div>
+    </article>
+    <aside class="rev-side">
+      <div class="rev-pt"><span class="rev-pt-ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Friendly, easy to deal with</b><span>From first conversation through to delivery and install</span></div></div>
+      <div class="rev-pt"><span class="rev-pt-ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6 2.6-2.2z"/></svg></span><div><b>Excellent workmanship</b><span>On-site build and finish done properly</span></div></div>
+      <div class="rev-pt"><span class="rev-pt-ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Handover documentation &amp; warranty</b><span>Supplied with your cabin at completion</span></div></div>
+      <div class="rev-pt"><span class="rev-pt-ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 20h18"/></svg></span><div><b>A package built around you</b><span>Insulation, foundations and finishing tailored to your needs and budget</span></div></div>
+      <a href="#contact" class="btn btn-cedar" style="width:100%;justify-content:center">Start your enquiry</a>
+    </aside>
+  </div>
+</div></section>
 <section id="how"><div class="wrap">
   <div class="process-hd fu"><div class="process-title">The Process</div><p class="process-sub">From first enquiry to front door in days</p></div>
   <div class="pay-steps fu">
@@ -535,9 +817,15 @@
     <p>We've teamed up with MTF Napier to make it straightforward. Apply online in minutes and get your exact weekly amount confirmed.</p>
     <div class="mtf-badge"><img loading="lazy" src="./mtf-logo.png" alt="MTF Napier" style="height:52px;width:auto;flex-shrink:0"><span>Finance arranged through <strong>MTF Napier</strong> &mdash; apply online in minutes, get your exact weekly amount confirmed</span></div>
   </div>
-  <div class="fu"><div class="calc-card">
+  <div class="fu">
+    <div class="two-ways">
+      <div class="tw-card"><div class="tw-label">Pay weekly</div><div class="tw-price">Up to $130<small>/wk</small></div><div class="tw-sub">Finance via MTF Napier &middot; own it in 4 years</div></div>
+      <div class="tw-card tw-alt"><div class="tw-label">Pay outright</div><div class="tw-price">$20,000 <small>incl. GST</small></div><div class="tw-sub">One lump sum &middot; own it straight away</div></div>
+    </div>
+    <div class="calc-card">
     <h3>Weekly Payment Estimator</h3>
-    <div class="fg"><label>Cabin Price ($)</label><input type="number" id="cPrice" value="20000" min="1000" step="500" oninput="calcPay()"></div>
+    <div id="exNote" class="ex-note" style="display:none"></div>
+    <div class="fg"><label>Cabin Base Price ($)</label><input type="number" id="cPrice" value="20000" min="1000" step="500" oninput="calcPay()"></div>
     <div class="fg"><label>Deposit (%)</label><input type="number" id="cDep" value="5" min="0" max="100" oninput="calcPay()"></div>
     <div class="fg"><label>Loan Term</label><select id="cTerm" onchange="calcPay()"><option value="2">2 years</option><option value="3">3 years</option><option value="4" selected>4 years</option><option value="5">5 years</option></select></div>
     <div class="calc-result"><div class="cr-label">Estimated weekly payment</div><div class="cr-amount" id="cOut">$118</div><div class="cr-sub">Estimate only &mdash; MTF Napier will confirm your exact weekly amount</div></div>
@@ -572,13 +860,10 @@
   <div class="about-text fu">
     <h2>The only local, family-built, rent-to-own cabin in Hawke's Bay.</h2>
     <p>Fraternal started with a simple frustration: We watched good local families pay enough every week to own something — so we built the way for them to actually own it. The rent-to-own cabins that could fix that were all run from Auckland or Wellington &mdash; brands you deal with at arm's length, by people you'll never meet.</p>
+    <button type="button" class="about-more rev-more" onclick="toggleAbout(this)" aria-expanded="false">See more</button>
     <p>So we built the thing that was missing right here. Every Fraternal cabin is made by hand in Hawke's Bay by a qualified local carpenter, inspected before it leaves the yard, and delivered to your site in a day &mdash; no council consent, no fuss. For roughly the same weekly payment as renting, the cabin becomes yours outright. Then the payments stop, and you're left holding something real.</p>
     <div class="creds"><div class="cred"><div class="cred-dot"></div>EWOF Certified</div><div class="cred"><div class="cred-dot"></div>MTF Finance Partner</div><div class="cred"><div class="cred-dot"></div>12-Month Warranty</div><div class="cred"><div class="cred-dot"></div>Schedule 1 Exempt</div><div class="cred"><div class="cred-dot"></div>Hawke's Bay Built</div></div>
   </div>
-</div></div></section>
-<section id="about-cta"><div class="wrap"><div class="about-cta-inner fu">
-  <div class="about-cta-text"><h2>Come and meet the builder.</h2><p>Walk through a cabin, see the rent-vs-own numbers for yourself &mdash; book a chat and let's find the finish line together.</p></div>
-  <div style="display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap"><a href="#contact" class="btn btn-bone-outline">Book a Viewing</a><a href="https://apply.mtf.co.nz/?originatorid=2173" target="_blank" rel="noopener noreferrer" class="btn btn-black">Get Finance &rarr;</a></div>
 </div></div></section>
 <section id="faq" aria-label="Frequently asked questions"><div class="wrap">
   <div class="faq-hd fu"><div class="faq-display">FAQs</div></div>
@@ -598,11 +883,6 @@
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Where do you deliver?<svg class="faq-chev" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg></button><div class="faq-a"><p>We deliver anywhere in Hawke's Bay — Napier, Hastings, Central Hawke's Bay, and Wairoa — as standard within our weekly payment price. Deliveries outside the region are possible by quote, with additional transport costs applied. Get in touch if you're unsure whether your address is covered.</p></div></div>
   </div>
 </div></section>
-<section id="newsletter"><div class="wrap"><div class="nl-inner fu">
-  <h2 class="sh">Stay Updated</h2><p style="margin-bottom:8px">Get notified when new cabins are ready</p><p>We build in small batches. Be first in line for the next ones.</p>
-  <div class="nl-form"><input type="email" id="nlEmail" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email for updates"><button onclick="nlSubmit()">Notify Me</button></div>
-  <p class="nl-sub">No spam. Unsubscribe any time.</p>
-</div></div></section>
 <section id="contact" aria-label="Contact us"><div class="wrap"><div class="contact-grid">
   <div class="fu">
     <h2 class="sh">Get in Touch</h2>
@@ -621,6 +901,7 @@
         <input type="hidden" name="subject" value="New Enquiry — Fraternal Cabins">
         <input type="hidden" name="from_name" value="Fraternal Website">
         <input type="hidden" name="replyto" id="replyto_field" value="">
+        <input type="hidden" name="selected_extras" id="selected_extras" value="">
         <input type="checkbox" name="botcheck" style="display:none">
         <div class="eq-fieldset">
           <div class="eq-field row2">
@@ -683,6 +964,11 @@
             <label for="eq-notes">Anything else or any questions? <span class="opt">(optional)</span></label>
             <textarea id="eq-notes" name="notes" placeholder="Tell us about your site, size, or anything you're wondering about…"></textarea>
           </div>
+          <label class="eq-consent eq-sel" id="eqSelBox">
+            <input type="checkbox" id="eqIncludeSel" onchange="syncSelField()">
+            <span><b>Include my cabin selection</b> in this enquiry<small id="eqSelPreview"></small></span>
+          </label>
+          <button type="button" class="eq-edit-sel" onclick="goEditSelection()"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg><span>Change or add extras</span><span class="eq-edit-arrow">&uarr;</span></button>
           <label class="eq-consent">
             <input type="checkbox" name="consent" required>
             <span>I'm happy for Fraternal to contact me about my enquiry. We'll never share your details.</span>
@@ -711,7 +997,69 @@ var EDIT_MODE=location.search.indexOf('edit=true')>-1;if(EDIT_MODE)document.body
 function toggleDrawer(){document.getElementById('drawer').classList.toggle('open')}
 window.addEventListener('scroll',function(){document.getElementById('float-cta').classList.toggle('show',window.scrollY>450);},{passive:true});
 function toggleFaq(btn){var item=btn.parentElement;var open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open');});if(!open)item.classList.add('open');}
-function calcPay(){var price=parseFloat(document.getElementById('cPrice').value)||20000;var depStr=document.getElementById('cDep').value;var dep=(depStr==='')?5:parseFloat(depStr);if(isNaN(dep))dep=5;dep=Math.min(Math.max(dep,0),100);var yrs=parseFloat(document.getElementById('cTerm').value)||4;var loan=price*(1-dep/100);if(loan<=0){document.getElementById('cOut').textContent='$0';return;}var wr=0.129/52;var n=yrs*52;var pmt=loan*(wr*Math.pow(1+wr,n))/(Math.pow(1+wr,n)-1);document.getElementById('cOut').textContent='$'+Math.ceil(pmt);}
+/* ===== EXTRAS CONFIG — PLACEHOLDER PRICES (incl. GST). Edit prices here. ===== */
+var EXTRAS=[
+{id:'piles',name:'Concrete pile foundations',desc:'6 treated timber piles, concrete-filled and levelled',price:1750,grp:'site'},
+{id:'hp',name:'Heat pump',desc:'Supplied & installed. Heats & cools year-round',price:2880,grp:'site'},
+{id:'sub',name:'Mains power connection',desc:'Cable run to your house supply (up to ~15 m)',price:2440,from:true,grp:'power'},
+{id:'pts',name:'Extra power points & data',desc:'Two added double sockets plus an ethernet outlet',price:550,grp:'power'},
+{id:'sec',name:'Security lighting',desc:'Motion-sensor exterior LED lights',price:360,grp:'power'},
+{id:'skirt',name:'Base boards / skirting',desc:'Painted boards closing off the base for a finished look',price:1040,grp:'fit'},
+{id:'bed1',name:'Single bed',desc:'Bed base & mattress, delivered and set up',price:800,grp:'fit',xor:'bed'},
+{id:'bed2',name:'Double bed',desc:'Double base & mattress, delivered and set up',price:1150,grp:'fit',xor:'bed'},
+{id:'blinds',name:'Blinds package',desc:'Made-to-measure blinds for window & sliding door',price:600,grp:'fit'},
+{id:'wardrobe',name:'Freestanding wardrobe / shelving',desc:'Quality storage unit, delivered and assembled inside',price:680,grp:'fit'},
+{id:'floor',name:'Underfloor insulation R2.5',desc:'Glasswool batts with support strapping',price:920,grp:'ins'},
+{id:'ceil',name:'Ceiling upgrade to R7',desc:'R7 ceiling batts, deeper framing & ply lining',price:2490,grp:'ins'},
+{id:'h1',name:'Full H1 insulation standard',desc:'R7 ceiling, R2.5 floor & R2.4 walls. Meets H1 targets',price:3270,bundle:true}
+];
+var EX_ICONS={
+piles:'<path d="M4 6h16M7 6v14M12 6v14M17 6v14"/>',
+hp:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17c0 1.5-1 1.5-1 3M12 17c0 1.5-1 1.5-1 3M17 17c0 1.5-1 1.5-1 3"/>',
+wall:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/>',
+ceil:'<path d="M3 11l9-7 9 7"/><path d="M5 11v9h14v-9M9 20v-5h6v5"/>',
+floor:'<path d="M3 17h18M3 21h18M5 17V9l7-4 7 4v8"/>',
+sub:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+bed1:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+bed2:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+skirt:'<path d="M3 20h18M3 16h18M5 16V8M19 16V8"/>',
+pts:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/>',
+sec:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+blinds:'<path d="M4 4h16M4 8h16M4 12h16M4 16h10M14 16v4"/>',
+wardrobe:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M9 11v2M15 11v2"/>',
+h1:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'};
+var EX_SEL={},_exShown=20000;
+function fmt$(n){return '$'+Math.round(n).toLocaleString('en-NZ');}
+function exTile(e,off){var on=!!EX_SEL[e.id];var ic='<span class="ex-ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">'+EX_ICONS[e.id]+'</svg></span>';var tick='<span class="ex-tick"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';var cls='ex-tile'+(on?' on':'')+(off?' off':'')+(e.bundle?' wide':'');var attr=' type="button" role="checkbox" aria-checked="'+on+'" onclick="toggleExtra(\''+e.id+'\')"'+(off?' disabled tabindex="-1"':'');if(e.bundle){var sep=0;EXTRAS.forEach(function(x){if(x.grp==='ins')sep+=x.price;});var save=sep-e.price;return '<button class="'+cls+'"'+attr+'>'+ic+'<span class="ex-body">'+(save>0?'<span class="ex-badge">Best value &middot; save '+fmt$(save)+'</span><br>':'')+'<span class="ex-nm">'+e.name+'</span><span class="ex-ds" style="display:block">'+e.desc+'</span></span><span class="ex-pr">+'+fmt$(e.price)+'</span>'+tick+'</button>';}return '<button class="'+cls+'"'+attr+'><span class="ex-top">'+ic+'<span class="ex-nm">'+e.name+'</span></span><span class="ex-ds">'+e.desc+'</span><span class="ex-pr">+'+fmt$(e.price)+'</span>'+tick+'</button>';}
+var PRESETS=[
+{k:'basic',t:'Basic cabin',d:'As shown',ids:[]},
+{k:'sleepout',t:'Sleepout-ready',d:'Warm, powered, year-round',ids:['piles','h1','sub','pts']},
+{k:'full',t:'Fully finished',d:'Move-in ready',ids:['piles','h1','hp','sub','pts','skirt','blinds']}
+];
+function presetActive(pr){var sel=EXTRAS.filter(function(e){return EX_SEL[e.id];}).map(function(e){return e.id;}).sort().join(',');return sel===pr.ids.slice().sort().join(',');}
+function applyPreset(k){var pr=PRESETS.filter(function(x){return x.k===k;})[0];if(!pr)return;EX_SEL={};pr.ids.forEach(function(id){EX_SEL[id]=true;});renderExtras();calcPay();}
+var EX_GROUPS=[{k:'site',t:'Site &amp; comfort'},{k:'power',t:'Power &amp; services'},{k:'fit',t:'Interior &amp; exterior'}];
+var EX_OPEN={site:true};
+function exGroup(k,title,inner,ids,note){var n=ids.filter(function(id){return EX_SEL[id];}).length;var open=!!EX_OPEN[k];return '<div class="ex-group'+(open?'':' collapsed')+'"><button type="button" class="ex-group-t" onclick="toggleGroup(\''+k+'\')"><span>'+title+'</span>'+(n?'<span class="ex-cnt">'+n+' selected</span>':'')+'CHEV</button>'+(note||'')+'<div class="ex-grid">'+inner+'</div></div>';}
+function toggleGroup(k){EX_OPEN[k]=!EX_OPEN[k];renderExtras();}
+function renderExtras(){var el=document.getElementById('extrasList');if(!el)return;var h1=!!EX_SEL.h1;var pres='<div class="ex-group"><div class="ex-group-t" style="cursor:default"><span>Quick packages</span></div><div class="presets">'+PRESETS.map(function(pr){var tot=pr.ids.reduce(function(a,id){return a+EXTRAS.filter(function(e){return e.id===id;})[0].price;},0);return '<button type="button" class="preset'+(presetActive(pr)?' on':'')+'" onclick="applyPreset(\''+pr.k+'\')"><b>'+pr.t+'</b><span>'+pr.d+'</span><em>'+fmt$(CABIN_BASE+tot)+'</em></button>';}).join('')+'</div></div>';var out=EX_GROUPS.map(function(g){var items=EXTRAS.filter(function(e){return e.grp===g.k;});return exGroup(g.k,g.t,items.map(function(e){return exTile(e,false);}).join(''),items.map(function(e){return e.id;}));}).join('');var insItems=EXTRAS.filter(function(e){return e.grp==='ins'||e.bundle;});var ins=EXTRAS.filter(function(e){return e.grp==='ins';}).map(function(e){return exTile(e,h1);}).join('')+EXTRAS.filter(function(e){return e.bundle;}).map(function(e){return exTile(e,false);}).join('');var note='<div class="ex-note-sm">No wall option needed: the walls of every Fraternal cabin are already R2.4, which meets the H1 standard (R2.0).</div>';el.innerHTML=(pres+out+exGroup('ins','Insulation',ins,insItems.map(function(e){return e.id;}),note)).replace(/CHEV/g,'<svg class="ex-gchev" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>');}
+function toggleExtra(id){EX_SEL[id]=!EX_SEL[id];var cur=EXTRAS.filter(function(e){return e.id===id;})[0];if(cur&&cur.xor&&EX_SEL[id]){EXTRAS.forEach(function(e){if(e.xor===cur.xor&&e.id!==id)EX_SEL[e.id]=false;});}if(id==='h1'&&EX_SEL.h1){EXTRAS.forEach(function(e){if(e.grp==='ins')EX_SEL[e.id]=false;});}renderExtras();calcPay();}
+function quoteText(){var sel=EXTRAS.filter(function(e){return EX_SEL[e.id];}),tot=CABIN_BASE+extrasTotal();var t='The Standard cabin ('+fmt$(CABIN_BASE)+')';if(sel.length)t+=' + '+sel.map(function(e){return e.name+' ('+(e.from?'from ':'')+fmt$(e.price)+')';}).join(', ');t+=' | Total incl. GST: '+fmt$(tot)+' | Est. finance from $'+pmtFor(tot,5,4)+'/wk (5% deposit, 4 yrs)';return t;}
+function syncSelField(){var h=document.getElementById('selected_extras'),c=document.getElementById('eqIncludeSel'),pv=document.getElementById('eqSelPreview');var q=quoteText();if(pv)pv.textContent=q;if(h)h.value=(c&&c.checked)?q:'';}
+function cartBook(){var c=document.getElementById('eqIncludeSel');if(c)c.checked=true;syncSelField();var ct=document.getElementById('contact');if(ct)ct.scrollIntoView({behavior:'smooth'});showToast('Your selection will be included in the enquiry');}
+function toggleAbout(b){var t=b.closest('.about-text');var o=t.classList.toggle('open');b.textContent=o?'See less':'See more';b.setAttribute('aria-expanded',o);}
+function toggleRev(b){var g=b.closest('.rev-grid');var o=g.classList.toggle('open');b.textContent=o?'See less':'See more';b.setAttribute('aria-expanded',o);}
+function goEditSelection(){var c=document.getElementById('cabinCart');if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(function(){c.classList.remove('flash');},3000);}
+function cartFinance(){calcPay();var f=document.getElementById('finance');if(f)f.scrollIntoView({behavior:'smooth'});}
+function cartCopy(){var q=quoteText();var done=function(){var b=document.getElementById('cartCopy');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy my quote';},2000);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(done,function(){window.prompt('Copy your quote:',q);});}else{window.prompt('Copy your quote:',q);}}
+function clearExtras(){EX_SEL={};renderExtras();calcPay();}
+function extrasTotal(){var t=0;EXTRAS.forEach(function(e){if(EX_SEL[e.id])t+=e.price;});return t;}
+var CABIN_BASE=20000;
+function pmtFor(price,dep,yrs){var loan=price*(1-dep/100);if(loan<=0)return 0;var wr=0.129/52,n=yrs*52;return Math.ceil(loan*(wr*Math.pow(1+wr,n))/(Math.pow(1+wr,n)-1));}
+function animateTotal(el,to){var from=_exShown,t0=null;_exShown=to;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/350),e=1-Math.pow(1-k,3);el.textContent=fmt$(from+(to-from)*e);if(k<1)requestAnimationFrame(step);}if(from===to){el.textContent=fmt$(to);return;}requestAnimationFrame(step);}
+function updateCart(){var b=document.getElementById('exBase');if(!b)return;var ex=extrasTotal(),tot=CABIN_BASE+ex;var sel=EXTRAS.filter(function(e){return EX_SEL[e.id];});b.textContent=fmt$(CABIN_BASE);document.getElementById('exLines').innerHTML=sel.map(function(e){return '<div class="cs-line"><span>+ '+e.name+'</span><span>'+(e.from?'from ':'')+fmt$(e.price)+'</span></div>';}).join('');animateTotal(document.getElementById('exTotal'),tot);var fn=document.getElementById('exFromNote');if(fn)fn.style.display=sel.some(function(e){return e.from;})?'':'none';document.getElementById('exWeekly').textContent='$'+pmtFor(tot,5,4);var c=document.getElementById('cartCount');c.textContent=sel.length+(sel.length===1?' extra':' extras');c.className='cart-count'+(sel.length?' has':'');document.getElementById('cartClear').style.display=sel.length?'':'none';if(typeof syncSelField==='function')syncSelField();}
+function calcPay(){var base=parseFloat(document.getElementById('cPrice').value)||20000;var ex=extrasTotal();var price=base+ex;updateCart();var nt=document.getElementById('exNote');if(nt){if(ex>0){nt.style.display='';nt.textContent='Includes '+fmt$(ex)+' of selected extras (total '+fmt$(price)+')';}else{nt.style.display='none';}}var depStr=document.getElementById('cDep').value;var dep=(depStr==='')?5:parseFloat(depStr);if(isNaN(dep))dep=5;dep=Math.min(Math.max(dep,0),100);var yrs=parseFloat(document.getElementById('cTerm').value)||4;if(price*(1-dep/100)<=0){document.getElementById('cOut').textContent='$0';return;}document.getElementById('cOut').textContent='$'+pmtFor(price,dep,yrs);}
+renderExtras();
 function compressImg(src,maxW,q){maxW=maxW||1200;q=q||0.82;return new Promise(function(resolve){var img=new Image();img.onload=function(){var scale=Math.min(1,maxW/img.width);var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',q));};img.src=src;});}
 function readFileCompressed(file){return new Promise(function(resolve){var r=new FileReader();r.onload=function(e){compressImg(e.target.result).then(resolve);};r.readAsDataURL(file);});}
 function showToast(msg){var t=document.getElementById('save-toast');t.textContent=msg;t.style.opacity='1';clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.opacity='0';},2500);}
@@ -824,9 +1172,9 @@ function eqSubmit(e){
     body:new FormData(form)
   }).then(function(r){return r.json();}).then(function(data){
     if(data.success){
+      if(typeof fbq==='function')fbq('track','Lead');
+      showToast("Thanks — we'll be in touch shortly!");
       form.reset();
-      window.location.href='./thank-you.html?sent=1';
-      return;
     } else {
       showToast('Something went wrong. Please call or email us directly.');
     }
@@ -1143,6 +1491,28 @@ if(window.location.hash==='#privacy'){window.addEventListener('load',function(){
     var domain=val.split('@')[1];
     runMailcheck(val,function(){checkDomain(domain);});
   });
+})();
+</script>
+<script>
+(function(){
+  var mq=window.matchMedia('(max-width:920px)');
+  var cfg=[['amenities',"What's Included",true],['how','The Process',false],['about-problem','Our Purpose',true],['gallery','Gallery',false]];
+  var chev='<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>';
+  cfg.forEach(function(c){
+    var sec=document.getElementById(c[0]);if(!sec)return;var wrap=sec.querySelector('.wrap');if(!wrap)return;
+    var b=document.createElement('button');b.type='button';b.className='m-acc-h';b.innerHTML='<span>'+c[1]+'</span>'+chev;
+    b.addEventListener('click',function(){sec.classList.toggle('m-open');});
+    wrap.insertBefore(b,wrap.firstChild);
+    if(c[2])sec.dataset.dark='1';
+  });
+  function apply(){cfg.forEach(function(c){var sec=document.getElementById(c[0]);if(!sec)return;if(mq.matches){sec.classList.add('m-acc');if(c[2])sec.classList.add('dark');}else{sec.classList.remove('m-acc','m-open','dark');}});}
+  apply();if(mq.addEventListener)mq.addEventListener('change',apply);
+  window.addEventListener('hashchange',function(){var id=location.hash.slice(1),sec=document.getElementById(id);if(sec&&sec.classList.contains('m-acc'))sec.classList.add('m-open');});
+  var links=document.querySelectorAll('#mbar a');
+  var ids=[['cabins','cabins'],['cabinCart','extras'],['finance','finance'],['contact','contact']];
+  function spy(){var y=window.scrollY+window.innerHeight*0.35,cur='';ids.forEach(function(p){var el=document.getElementById(p[0]);if(el&&el.getBoundingClientRect().top+window.scrollY<=y)cur=p[1];});links.forEach(function(a){a.classList.toggle('on',a.dataset.k===cur&&!a.classList.contains('cta'));});}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  links.forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();var off=a.dataset.k==='extras'?80:0;window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off-(a.dataset.k==='extras'?0:0),behavior:'smooth'});}});});
 })();
 </script>
 </body>
