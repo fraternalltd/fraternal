@@ -524,6 +524,7 @@
   .eq-submit:hover{background:var(--cedar-dark)}
   .eq-foot{font-size:.8rem;color:var(--slate);text-align:center;margin-top:4px}
   @media(max-width:800px){.enquire-card{grid-template-columns:1fr}.eq-field.row2{grid-template-columns:1fr}}
+  #eq-contact.eq-bad{border-color:#B3261E!important;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
   .eq-email-hint{font-size:.76rem;margin-top:3px;min-height:1.1em;line-height:1.4;transition:opacity .2s}
   .eq-hint-suggest{color:var(--cedar)}
   .eq-hint-suggest a{color:var(--cedar);text-decoration:underline;font-weight:600;cursor:pointer}
@@ -929,8 +930,9 @@
             </div>
             <div class="eq-field">
               <label for="eq-contact">Phone or email</label>
-              <input id="eq-contact" name="contact" type="text" autocomplete="email" oninput="document.getElementById('replyto_field').value=this.value" required>
+              <input id="eq-contact" name="contact" type="text" autocomplete="email" placeholder="name@email.com or 021 123 4567" oninput="var r=document.getElementById('replyto_field');r.value=(this.value.indexOf('@')>-1)?this.value:'';document.getElementById('eq-contact-err').textContent='';this.classList.remove('eq-bad')" onblur="checkContact(false)" required>
               <div id="eq-email-hint" class="eq-email-hint"></div>
+              <div id="eq-contact-err" class="eq-email-hint" style="color:#B3261E;font-weight:600" role="alert"></div>
             </div>
           </div>
           <div class="eq-field">
@@ -1180,8 +1182,11 @@ function cfSubmit(e){
     if(btn){btn.disabled=false;btn.textContent='Send Message';}
   });
 }
+function contactKind(v){v=(v||'').trim();if(!v)return '';if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'email';if(/^\+?[\d\s().\-]+$/.test(v)){var d=v.replace(/\D/g,'');if(d.length>=8&&d.length<=15)return 'phone';}return '';}
+function checkContact(focus){var f=document.getElementById('eq-contact'),e=document.getElementById('eq-contact-err');if(!f)return true;var v=f.value.trim();if(!v){e.textContent='';f.classList.remove('eq-bad');return true;}if(contactKind(v)){e.textContent='';f.classList.remove('eq-bad');return true;}f.classList.add('eq-bad');e.textContent=/[A-Za-z]/.test(v)&&v.indexOf('@')<0?'Please enter an email address or phone number only (not a name).':'Enter a valid email address or phone number.';if(focus)f.focus();return false;}
 function eqSubmit(e){
   e.preventDefault();
+  if(!checkContact(true)||!contactKind(document.getElementById('eq-contact').value)){checkContact(true);if(!document.getElementById('eq-contact-err').textContent){document.getElementById('eq-contact-err').textContent='Enter a valid email address or phone number.';}return;}
   var form=e.target;
   var btn=form.querySelector('button[type="submit"]');
   if(btn){btn.disabled=true;btn.textContent='Sending...';}
